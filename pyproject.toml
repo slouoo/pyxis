@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyxis-molgen"
+version = "1.0.0"
+description = "Fragment-based molecular generation and multi-objective search"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy",
+    "scipy",
+    "pandas",
+    "scikit-learn",
+    "torch",
+    "matplotlib",
+    "pyyaml",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+retro = ["aizynthfinder"]
+
+[tool.setuptools.packages.find]
+include = ["pyxis*"]
+namespaces = false
+
+[tool.setuptools.package-data]
+"pyxis.docking" = ["fpscores.pkl.gz"]
